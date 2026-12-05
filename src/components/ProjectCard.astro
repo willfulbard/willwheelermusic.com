@@ -6,13 +6,18 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { name, style, ensemble, hero } = project.data;
+const { name, style, ensemble, hero, heroPosition } = project.data;
 ---
 
 <a href={`/projects/${project.slug}/`} class="project-card">
   {
     hero ? (
-      <img src={hero} alt={name} class="project-card-image" />
+      <img
+        src={hero}
+        alt={name}
+        class="project-card-image"
+        style={heroPosition ? `object-position: ${heroPosition}` : undefined}
+      />
     ) : (
       <div class="project-card-image-placeholder" aria-hidden="true" />
     )
